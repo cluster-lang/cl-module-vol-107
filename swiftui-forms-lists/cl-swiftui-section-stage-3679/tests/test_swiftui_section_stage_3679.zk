@@ -1,0 +1,14 @@
+// cl-swiftui-section-stage-3679: Test Suite
+import "../sws_3679.zk"
+
+fn test_run():
+    let sec = create_swiftui_section_3679("Preferences")
+    if sec.row_count != 4: sys_exit(1)
+    if sec.corner_radius != 13: sys_exit(1)
+    let h = swiftui_section_est_height_3679(sec.row_count, 44)
+    let exp_h = (4 * 44) + 32 + (7)
+    if h != exp_h: sys_exit(1)
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-swiftui-section-stage-3679!")

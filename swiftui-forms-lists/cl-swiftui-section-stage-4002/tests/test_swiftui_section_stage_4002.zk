@@ -1,0 +1,14 @@
+// cl-swiftui-section-stage-4002: Test Suite
+import "../sws_4002.zk"
+
+fn test_run():
+    let sec = create_swiftui_section_4002("Preferences")
+    if sec.row_count != 3: sys_exit(1)
+    if sec.corner_radius != 12: sys_exit(1)
+    let h = swiftui_section_est_height_4002(sec.row_count, 44)
+    let exp_h = (3 * 44) + 32 + (2)
+    if h != exp_h: sys_exit(1)
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-swiftui-section-stage-4002!")
